@@ -1,0 +1,12 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { StrategyLab } from "../components/strategy-lab";
+---
+
+<BaseLayout
+  title="Laboratorio · SOL Accumulator"
+  description="Simulación de escenarios sintéticos para evaluar la acumulación de SOL."
+  mainId="lab"
+>
+  <StrategyLab client:load />
+</BaseLayout>

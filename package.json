@@ -1,0 +1,53 @@
+{
+  "name": "sol-accumulator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "astro check",
+    "demo": "node --import tsx examples/backtest.ts",
+    "dev": "astro dev --host 127.0.0.1 --port 3000",
+    "build": "astro check && astro build",
+    "start": "HOST=127.0.0.1 PORT=3000 node ./dist/server/entry.mjs",
+    "test:e2e": "playwright test",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "preview": "astro preview --host 127.0.0.1 --port 3000"
+  },
+  "dependencies": {
+    "decimal.js": "^10.6.0",
+    "lightweight-charts": "^5.4.0",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.0.0",
+    "astro": "^7.5.3",
+    "@astrojs/react": "^7.1.11",
+    "@astrojs/node": "^11.2.2",
+    "@fontsource/poppins": "^5.2.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.0.0",
+    "@astrojs/check": "0.9.9",
+    "eslint-plugin-astro": "^1.6.0",
+    "typescript-eslint": "^8.0.0",
+    "prettier-plugin-astro": "^0.14.1",
+    "oxc-transform-react": "^0.156.0"
+  },
+  "overrides": {
+    "@astrojs/language-server": "2.16.7",
+    "yaml-language-server": {
+      "yaml": "^2.8.3"
+    }
+  }
+}

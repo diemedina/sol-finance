@@ -1,0 +1,12 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { Portfolio } from "../components/portfolio";
+---
+
+<BaseLayout
+  title="Solfolio · Mi portfolio de SOL"
+  description="Tu tenencia de SOL, su valor actual y una perspectiva al máximo histórico de Binance."
+  mainId="portfolio"
+>
+  <Portfolio client:load />
+</BaseLayout>
