@@ -214,7 +214,11 @@ export function StrategyLab() {
   return (
     <div className="app-shell">
       <aside className="sidebar">
-        <a href="/" className="brand" aria-label="Volver al portfolio">
+        <a
+          href={import.meta.env.BASE_URL}
+          className="brand"
+          aria-label="Volver al portfolio"
+        >
           <span className="brand-mark">≋</span>
           <span>
             SOL<span className="brand-light"> accumulator</span>

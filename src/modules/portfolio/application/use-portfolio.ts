@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { marketSchema, type Market } from "../../market/domain/market";
+import { type Market } from "../../market/domain/market";
+import { loadMarket } from "../../market/infrastructure/client";
 import {
   HOLDINGS_KEY,
   holdingsSchema,
@@ -24,9 +25,7 @@ export function usePortfolio() {
     setBusy(true);
     setError("");
     try {
-      const response = await fetch("/api/market", { signal: signal ?? null });
-      if (!response.ok) throw new Error();
-      const data = marketSchema.parse(await response.json());
+      const data = await loadMarket(signal);
       if (!signal?.aborted) setMarket(data);
     } catch {
       if (!signal?.aborted)

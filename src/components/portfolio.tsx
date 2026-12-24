@@ -54,7 +54,7 @@ export function Portfolio() {
         <div className={styles.market}>
           <span className={styles.coin}>
             <img
-              src="/solana.svg"
+              src={`${import.meta.env.BASE_URL}solana.svg`}
               alt="Logo de Solana"
               width={24}
               height={20}

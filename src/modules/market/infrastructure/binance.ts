@@ -25,18 +25,20 @@ const candleSchema = z
   .rest(z.unknown());
 const candlesSchema = z.array(candleSchema).min(1).max(999);
 
-async function read(path: string): Promise<unknown> {
+async function read(path: string, signal?: AbortSignal): Promise<unknown> {
   const response = await fetch(`${BASE}/${path}`, {
-    signal: AbortSignal.timeout(12000),
+    signal: signal
+      ? AbortSignal.any([signal, AbortSignal.timeout(12000)])
+      : AbortSignal.timeout(12000),
   });
   if (!response.ok) throw new Error("Binance no disponible");
   return response.json();
 }
 
-export async function getMarket(): Promise<Market> {
+export async function getMarket(signal?: AbortSignal): Promise<Market> {
   const [rawTicker, rawCandles] = await Promise.all([
-    read("ticker/24hr?symbol=SOLUSDT"),
-    read("klines?symbol=SOLUSDT&interval=1M&startTime=0&limit=1000"),
+    read("ticker/24hr?symbol=SOLUSDT", signal),
+    read("klines?symbol=SOLUSDT&interval=1M&startTime=0&limit=1000", signal),
   ]);
   const ticker = tickerSchema.parse(rawTicker);
   const candles = candlesSchema.parse(rawCandles);
@@ -49,9 +51,9 @@ export async function getMarket(): Promise<Market> {
   });
 }
 
-export async function getHistory(): Promise<PricePoint[]> {
+export async function getHistory(signal?: AbortSignal): Promise<PricePoint[]> {
   const candles = candlesSchema.parse(
-    await read("klines?symbol=SOLUSDT&interval=1d&limit=366"),
+    await read("klines?symbol=SOLUSDT&interval=1d&limit=366", signal),
   );
   return historySchema.parse(
     candles

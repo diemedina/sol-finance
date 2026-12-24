@@ -1,10 +1,8 @@
 import { useEffect, useId, useState } from "react";
 import { ArrowUpRight, ChartNoAxesCombined } from "lucide-react";
 import styles from "./portfolio-charts.module.css";
-import {
-  historySchema,
-  type PricePoint,
-} from "../modules/market/domain/market";
+import { type PricePoint } from "../modules/market/domain/market";
+import { loadHistory } from "../modules/market/infrastructure/client";
 const money = (n: number) =>
   new Intl.NumberFormat("es-AR", {
     style: "currency",
@@ -34,13 +32,9 @@ export function PortfolioCharts({
   const gradient = useId();
   useEffect(() => {
     const controller = new AbortController();
-    fetch("/api/history", { signal: controller.signal })
-      .then((r) => {
-        if (!r.ok) throw new Error();
-        return r.json();
-      })
+    loadHistory(controller.signal)
       .then((data) => {
-        setPoints(historySchema.parse(data));
+        setPoints(data);
         setError(false);
       })
       .catch(() => {

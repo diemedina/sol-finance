@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { getHistory } from "../../modules/market/infrastructure/binance";
+import { getHistory } from "../modules/market/infrastructure/binance";
 
 export const prerender = false;
 export const GET: APIRoute = async () => {

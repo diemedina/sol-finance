@@ -27,7 +27,7 @@ Para probar otro puerto sin detener un servidor existente:
 npm run dev -- --port 4321
 ```
 
-Pruebas de navegador contra el **build de producción** (puerto 4321 libre):
+Pruebas de navegador contra el **build de producción** (puerto 43917 libre):
 
 ```sh
 npm run build
@@ -36,6 +36,22 @@ npm run test:e2e
 # Alternativa si Google Chrome ya está instalado:
 PLAYWRIGHT_CHANNEL=chrome npm run test:e2e
 ```
+
+## GitHub Pages
+
+El workflow `.github/workflows/deploy.yml` compila y publica desde `main`, con ejecución manual disponible en Actions. Sigue el flujo de [despliegue estático de Astro](https://docs.astro.build/en/guides/deploy/github/), con instalación `npm ci` y Node 24 explícitos. No cambia Settings ni activa Pages automáticamente.
+
+Paso manual pendiente: **Settings → Pages → Build and deployment → Source → GitHub Actions**. Después, ejecutar o volver a ejecutar el workflow si el primer intento falló. URL prevista: `https://diemedina.github.io/sol-finance/`.
+
+```sh
+PUBLIC_DEPLOY_TARGET=github-pages npm run build
+PUBLIC_DEPLOY_TARGET=github-pages npm run preview
+PUBLIC_DEPLOY_TARGET=github-pages PLAYWRIGHT_CHANNEL=chrome npm run test:e2e
+```
+
+Con esa variable, Astro genera únicamente archivos estáticos en `dist/`, sin adaptador Node ni rutas `/api/*`. Se conservan React, fuentes locales y configuración del servidor de desarrollo; sin la variable siguen funcionando `npm run build`, `npm start` y las API locales. Los endpoints se registran desde `src/api/` solamente en modo Node.
+
+En Pages, el navegador consulta directamente la [API pública de datos de Binance](https://github.com/binance/binance-spot-api-docs/blob/master/faqs/market_data_only.md), reutilizando los mismos esquemas, cálculos y timeout. No requiere claves ni congela precios durante el build. El acceso depende de la disponibilidad, CORS y restricciones regionales de Binance; si falla, la interfaz muestra su aviso habitual. Los datos locales siguen asociados al origen del navegador.
 
 ## Pantallas y comportamiento
 
@@ -51,7 +67,8 @@ La diferencia frente al capital aportado **solo contempla los SOL actuales**; no
 
 ## Organización
 
-- `src/pages/`: páginas Astro prerenderizadas y endpoints dinámicos.
+- `src/pages/`: páginas Astro prerenderizadas.
+- `src/api/`: endpoints dinámicos registrados solamente en modo Node.
 - `src/layouts/`: documento HTML, metadatos, fuentes Poppins locales y enlace para saltar al contenido.
 - `src/components/`: interfaz reutilizable, gráficos, diálogo nativo y laboratorio.
 - `src/modules/portfolio/`: validación de tenencia y coordinación de persistencia/cotizaciones.

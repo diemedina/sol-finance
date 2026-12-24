@@ -3,8 +3,8 @@ import {
   getHistory,
   getMarket,
 } from "../src/modules/market/infrastructure/binance";
-import { GET as marketEndpoint } from "../src/pages/api/market";
-import { GET as historyEndpoint } from "../src/pages/api/history";
+import { GET as marketEndpoint } from "../src/api/market";
+import { GET as historyEndpoint } from "../src/api/history";
 
 const candle = (time: number, high: string, close = "55", end = time + 1) => [
   time,
