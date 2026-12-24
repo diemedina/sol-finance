@@ -1,6 +1,7 @@
 import { defineConfig } from "astro/config";
 import react from "@astrojs/react";
 import node from "@astrojs/node";
+import pwa from "./integrations/pwa.mjs";
 
 const githubPages = process.env.PUBLIC_DEPLOY_TARGET === "github-pages";
 
@@ -10,6 +11,7 @@ export default defineConfig({
   output: "static",
   integrations: [
     react(),
+    pwa(),
     ...(!githubPages
       ? [
           {

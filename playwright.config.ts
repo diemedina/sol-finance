@@ -5,7 +5,7 @@ const githubPages = process.env["PUBLIC_DEPLOY_TARGET"] === "github-pages";
 export default defineConfig({
   testDir: "./tests/e2e",
   ...(githubPages
-    ? { testMatch: "pages.spec.ts" }
+    ? { testMatch: ["pages.spec.ts", "pwa.spec.ts"] }
     : { testIgnore: "pages.spec.ts" }),
   use: {
     baseURL: `http://127.0.0.1:${port}${githubPages ? "/sol-finance/" : "/"}`,

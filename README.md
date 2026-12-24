@@ -94,3 +94,20 @@ Se mantienen pendientes: datos históricos de simulación, política intravela, 
 `@astrojs/check` se fija en 0.9.9 con `@astrojs/language-server` 2.16.7 porque el verificador más reciente falló en este entorno al cargar `@astrojs/astro2tsx` (`convertToTsx` indefinido). La comprobación incluye archivos Astro, TS y TSX. YAML se actualiza mediante un override compatible para corregir un aviso transitivo.
 
 La auditoría de dependencias sigue reportando **5 avisos (3 moderados, 2 altos)** en la cadena de optimización SVG `astro → svgo → css-select/css-what/domutils`. La corrección automática propuesta cambia Astro a una versión mayor anterior; no se aplicó. La app usa un SVG local fijo y no recibe SVG del usuario. Estos avisos siguen pendientes de una corrección compatible del proveedor; las pruebas funcionales no los resuelven.
+
+## Instalar en el teléfono (PWA)
+
+Abrir la versión HTTPS publicada: https://diemedina.github.io/sol-finance/.
+
+- **iPhone / Safari:** menú Compartir → Agregar a pantalla de inicio. Si aparece la opción «Abrir como app web», mantenerla activada.
+- **Android / Chrome:** menú ⋮ → Instalar aplicación o Agregar a pantalla principal (el nombre varía según la versión).
+
+Se agrega un ícono de Solfolio y la app se abre en su propia ventana. Los íconos PNG incluyen versiones de 192/512 px, una máscara para Android y el ícono de Apple de 180 px. El manifiesto, el inicio y el alcance respetan `/sol-finance/` en GitHub Pages y `/` en modo local.
+
+El service worker se genera solo al compilar, con una versión derivada del contenido. Guarda las páginas, fuentes, scripts, worker del laboratorio e íconos; después de una primera carga completa con internet, permite reabrir el portfolio y ejecutar escenarios sintéticos sin conexión. La tenencia permanece en `localStorage`. Las API y cotizaciones de Binance quedan fuera de la caché: al reabrir sin conexión no se presenta una cotización antigua como actual y se muestra un aviso explícito. Las rutas no guardadas muestran una página de recuperación.
+
+Las actualizaciones se instalan en segundo plano y se activan al cerrar las ventanas de la app anterior y volver a abrirla. Solo se limpian cachés de Solfolio del mismo alcance; no se toca el almacenamiento de otras apps ni la tenencia. En desarrollo no se registra el service worker. Para probarlo, usar `npm run build` y `npm start`; en GitHub Pages usar el build estático existente. La instalación requiere HTTPS o localhost y la experiencia del menú depende del navegador. Borrar los datos del sitio también elimina la tenencia guardada.
+
+Validación de PWA: `PLAYWRIGHT_CHANNEL=chrome npm run test:e2e -- pwa.spec.ts`. Para el build de Pages: `PUBLIC_DEPLOY_TARGET=github-pages npm run build` y luego `PUBLIC_DEPLOY_TARGET=github-pages PLAYWRIGHT_CHANNEL=chrome npm run test:e2e`.
+
+Referencias: [PWA instalable (MDN)](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Guides/Making_PWAs_installable), [service workers (MDN)](https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers), [agregar a inicio en iPhone (Apple)](https://support.apple.com/guide/iphone/iph42ab2f3a7/ios).

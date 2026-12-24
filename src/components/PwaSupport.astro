@@ -1,0 +1,44 @@
+<p id="offline-status" class="offline-status" role="status" hidden>
+  Sin conexión. Tu tenencia sigue guardada en este dispositivo; las cotizaciones
+  necesitan internet.
+</p>
+<script>
+  function updateConnectionStatus() {
+    const status = document.getElementById("offline-status");
+    if (status) status.hidden = navigator.onLine;
+  }
+  updateConnectionStatus();
+  window.addEventListener("online", updateConnectionStatus);
+  window.addEventListener("offline", updateConnectionStatus);
+
+  if (
+    import.meta.env.PROD &&
+    "serviceWorker" in navigator &&
+    window.isSecureContext
+  ) {
+    const register = () => {
+      const base = import.meta.env.BASE_URL;
+      void navigator.serviceWorker
+        .register(`${base}sw.js`, { scope: base, updateViaCache: "none" })
+        .catch((error: unknown) => {
+          console.warn(
+            "No se pudo activar el modo sin conexión de Solfolio.",
+            error,
+          );
+        });
+    };
+    if (document.readyState === "complete") register();
+    else window.addEventListener("load", register, { once: true });
+  }
+</script>
+<style>
+  .offline-status {
+    margin: 0;
+    padding: 12px 20px;
+    color: #eac6a9;
+    background: #30251c;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+</style>
