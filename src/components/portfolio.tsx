@@ -61,20 +61,24 @@ export function Portfolio() {
             />
           </span>
           <div>
-            <strong>
-              Solana <span>SOL / USDT</span>
-            </strong>
+            <strong>Solana</strong>
             <p>Precio de mercado</p>
           </div>
           <div className={styles.quote}>
-            <strong>{market ? money(market.price) : "—"}</strong>
+            <strong>
+              {market ? amount(market.price) : "—"} <small>USD</small>
+            </strong>
             <span
-              className={market && market.change < 0 ? styles.down : styles.up}
+              className={`${styles.changePill} ${market ? (market.change < 0 ? styles.changeNegative : styles.changePositive) : styles.changePending}`}
+              aria-label={
+                market
+                  ? `Variación del precio: ${market.change.toFixed(2)}%`
+                  : undefined
+              }
             >
               {market
                 ? `${market.change > 0 ? "+" : ""}${market.change.toFixed(2)}%`
-                : "Consultando…"}{" "}
-              <small>24 h</small>
+                : "Consultando…"}
             </span>
           </div>
           <button
@@ -109,7 +113,6 @@ export function Portfolio() {
               {current === null ? "—" : amount(current)}
               <small>USD</small>
             </h2>
-            <p>El valor de tus SOL, hoy.</p>
             <div className={styles.heroBottom}>
               <span>Diferencia vs. capital invertido</span>
               <strong
@@ -141,7 +144,6 @@ export function Portfolio() {
               {projected === null ? "—" : amount(projected)}
               <small>USD</small>
             </h2>
-            <p>Tu tenencia si SOL vuelve a su máximo.</p>
             <div className={styles.projectionBottom}>
               <span>Precio de referencia</span>
               <strong>

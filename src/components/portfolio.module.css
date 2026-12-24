@@ -143,11 +143,6 @@
   font-size: 14px;
   font-weight: 500;
 }
-.market strong span {
-  color: var(--muted);
-  font-size: 10px;
-  margin-left: 12px;
-}
 .market p {
   font-size: 10px;
   color: var(--muted);
@@ -163,10 +158,31 @@
   font-size: 20px;
   letter-spacing: -0.5px;
 }
-.quote > span {
+.quote > .changePill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 9px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
   font-size: 11px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
 }
-.quote small {
+.changePositive {
+  color: var(--green);
+  background: #b8f5a214;
+}
+.changeNegative {
+  color: #f2a5a5;
+  background: #f2a5a514;
+}
+.changePending {
+  color: var(--muted);
+  background: #ffffff08;
+}
+.quote strong small {
   color: var(--muted);
   margin-left: 6px;
   font-size: 9px;
@@ -236,17 +252,12 @@
   letter-spacing: 0;
   margin-left: 10px;
 }
-.overview article > p {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 9px;
-  margin-bottom: 16px;
-}
 .projected h2 {
   color: #f2f3f5;
 }
 .heroBottom,
 .projectionBottom {
+  margin-top: 16px;
   border-top: 1px solid #ffffff12;
   min-height: 44px;
   display: flex;
@@ -586,11 +597,6 @@
     padding: 14px 13px;
     gap: 10px;
   }
-  .market strong span {
-    display: block;
-    margin: 5px 0 0;
-    font-size: 9px;
-  }
   .market p {
     display: none;
   }
@@ -603,10 +609,10 @@
     font-size: 17px;
     margin-bottom: 5px;
   }
-  .quote > span {
+  .quote > .changePill {
     font-size: 10px;
   }
-  .quote small {
+  .quote strong small {
     font-size: 8px;
   }
   .refresh {
@@ -623,10 +629,6 @@
   .overview h2 {
     font-size: 32px;
     margin-top: 12px;
-  }
-  .overview article > p {
-    margin-bottom: 12px;
-    font-size: 11px;
   }
   .heroBottom,
   .projectionBottom {
